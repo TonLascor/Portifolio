@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio — Dev</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Brand */
+      --deep-navy: #03040F;
+      --sapphire: #3854A8;
+      --bright-indigo: #1F31D6;
+      --full-spectrum: #3657FA;
+      --cornflower: #759FFF;
+
+      /* Accent */
+      --neon-chartreuse: #E8FA30;
+      --success: #00A86B;
+      --warning: #FDFC32;
+      --error: #DE4141;
+      --info: #ABD2FA;
+
+      /* Neutrals */
+      --surface-dark: #091540;
+      --card-dark: #091540;
+      --border-dark: #2D3F6B;
+      --text-sec: #7A8FAD;
+      --border-light: #C2CEE0;
+      --surface-light: #E8EEF7;
+      --bg: #F4F7FC;
+
+      /* Computed shortcuts */
+      --neon: var(--cornflower);
+      --bg-page: var(--deep-navy);
+      --bg-card: var(--card-dark);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: #03040F;
+      color: var(--surface-light);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── TRAIL CANVAS ─────────────────────────────────────── */
+    #trailCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      mix-blend-mode: screen;
+    }
+
+    /* ── CURSOR ───────────────────────────────────────────── */
+    .cursor {
+      width: 10px;
+      height: 10px;
+      background: var(--cornflower);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, background .2s;
+      box-shadow: 0 0 10px var(--cornflower), 0 0 22px var(--full-spectrum);
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--cornflower);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width .3s, height .3s, opacity .3s;
+      opacity: 0.45;
+    }
+
+    /* ── NAV ──────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 52px;
+      backdrop-filter: blur(20px) saturate(160%);
+      background: rgba(3, 4, 15, 0.82);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .logo span {
+      color: var(--cornflower);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-sec);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      transition: color .2s;
+    }
+
+    nav ul li a:hover {
+      color: var(--cornflower);
+    }
+
+    .nav-cta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: #fff;
+      background: var(--bright-indigo);
+      border: none;
+      padding: 9px 22px;
+      border-radius: var(--radius-sm);
+      cursor: none;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: background .2s, box-shadow .2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--full-spectrum);
+      box-shadow: 0 0 22px rgba(54, 87, 250, 0.55);
+    }
+
+    /* ── BG LETTERS ───────────────────────────────────────── */
+    .bg-letters {
+      position: absolute;
+      top: 0;
+      right: -40px;
+      font-size: 28vw;
+      font-weight: 800;
+      line-height: .85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(54, 87, 250, 0.09);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      letter-spacing: -.04em;
+    }
+
+    /* ── NOISE ────────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 200;
+      opacity: .3;
+    }
+
+    /* ── BLOBS ────────────────────────────────────────────── */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .blob-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(31, 49, 214, .26), transparent 70%);
+      top: -120px;
+      right: 8%;
+    }
+
+    .blob-2 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(117, 159, 255, .14), transparent 70%);
+      top: 320px;
+      left: -80px;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 52px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: .68rem;
+      color: var(--cornflower);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp .6s .2s forwards;
+      background: rgba(117, 159, 255, .08);
+      border: 1px solid rgba(117, 159, 255, .22);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .hero-label .dot-live {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    .hero-greeting {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-sec);
+      font-weight: 400;
+      margin-bottom: 6px;
+      opacity: 0;
+      animation: fadeUp .6s .3s forwards;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 800;
+      line-height: .95;
+      letter-spacing: -.03em;
+      color: #fff;
+      margin-bottom: 26px;
+      opacity: 0;
+      animation: fadeUp .6s .4s forwards;
+    }
+
+    .hero-name .highlight {
+      color: transparent;
+      background: linear-gradient(135deg, var(--cornflower), var(--full-spectrum));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+      opacity: 0;
+      animation: fadeUp .6s .5s forwards;
+    }
+
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: .62rem;
+      color: var(--cornflower);
+      border: 1px solid rgba(117, 159, 255, .28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      letter-spacing: .07em;
+      background: rgba(31, 49, 214, .1);
+      transition: background .2s, border-color .2s;
+    }
+
+    .tag:hover {
+      background: rgba(54, 87, 250, .2);
+      border-color: var(--cornflower);
+    }
+
+    .hero-desc {
+      font-size: .92rem;
+      line-height: 1.78;
+      color: var(--text-sec);
+      max-width: 460px;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp .6s .6s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp .6s .7s forwards;
+    }
+
+    .btn-primary {
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      background: var(--bright-indigo);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      cursor: none;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: all .25s;
+    }
+
+    .btn-primary::after {
+      content: '→';
+      transition: transform .2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--full-spectrum);
+      box-shadow: 0 8px 32px rgba(54, 87, 250, .45);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(4px);
+    }
+
+    .btn-ghost {
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      background: transparent;
+      color: var(--surface-light);
+      border: 1px solid var(--border-dark);
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      cursor: none;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all .25s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cornflower);
+      color: var(--cornflower);
+    }
+
+    /* ── STATS ────────────────────────────────────────────── */
+    .hero-stats {
+      position: absolute;
+      right: 52px;
+      bottom: 80px;
+      z-index: 2;
+      display: flex;
+      gap: 2px;
+      opacity: 0;
+      animation: fadeUp .8s .9s forwards;
+    }
+
+    .stat {
+      background: rgba(28, 43, 82, .8);
+      border: 1px solid var(--border-dark);
+      padding: 18px 26px;
+      backdrop-filter: blur(20px);
+      min-width: 115px;
+    }
+
+    .stat:first-child {
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .stat:last-child {
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .58rem;
+      color: var(--text-sec);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .stat-value span {
+      color: var(--cornflower);
+    }
+
+    .stat-sub {
+      font-size: .68rem;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    /* ── LOCATION BAR ─────────────────────────────────────── */
+    .location-bar {
+      position: absolute;
+      bottom: 36px;
+      left: 52px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp .6s 1s forwards;
+    }
+
+    .location-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Space Mono', monospace;
+      font-size: .63rem;
+      color: var(--text-sec);
+      letter-spacing: .08em;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 6px var(--success);
+    }
+
+    .sep {
+      color: var(--border-dark);
+    }
+
+    /* ── SECTIONS ─────────────────────────────────────────── */
+    .section {
+      padding: 96px 52px;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: #fff;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(117, 159, 255, .35);
+    }
+
+    .section-count {
+      font-family: 'Space Mono', monospace;
+      font-size: .62rem;
+      color: var(--text-sec);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* ── PROJECT CARDS ────────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 12px;
+    }
+
+    .project-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      border-radius: var(--radius-lg);
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(31, 49, 214, .07), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+      border-radius: var(--radius-lg);
+    }
+
+    .project-card:hover {
+      border-color: var(--sapphire);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(9, 21, 64, .5);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-num {
+      font-family: 'Space Mono', monospace;
+      font-size: .58rem;
+      color: var(--cornflower);
+      letter-spacing: .1em;
+      margin-bottom: 18px;
+      opacity: .55;
+    }
+
+    .project-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -.02em;
+    }
+
+    .project-desc {
+      font-size: .83rem;
+      line-height: 1.7;
+      color: var(--text-sec);
+      margin-bottom: 24px;
+    }
+
+    .project-techs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 26px;
+    }
+
+    .tech {
+      font-family: 'Space Mono', monospace;
+      font-size: .58rem;
+      color: var(--cornflower);
+      letter-spacing: .07em;
+      opacity: .75;
+    }
+
+    .tech+.tech::before {
+      content: '/ ';
+      opacity: .3;
+    }
+
+    .project-link {
+      font-family: 'Space Mono', monospace;
+      font-size: .62rem;
+      color: var(--text-sec);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .2s;
+    }
+
+    .project-link:hover {
+      color: var(--cornflower);
+    }
+
+    .project-arrow {
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      transition: width .2s;
+    }
+
+    .project-link:hover .project-arrow {
+      width: 38px;
+    }
+
+    /* ── ABOUT ────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 380px;
+    }
+
+    .about-box {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-xl);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-box-inner {
+      font-size: 11rem;
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(54, 87, 250, .14);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .about-accent {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border: 1px solid rgba(54, 87, 250, .25);
+      border-radius: var(--radius-md);
+      top: 16px;
+      right: 16px;
+    }
+
+    .about-accent2 {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: var(--bright-indigo);
+      width: 5px;
+      height: 56px;
+      border-radius: 99px;
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.03em;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .about-text p {
+      font-size: .88rem;
+      line-height: 1.82;
+      color: var(--text-sec);
+      margin-bottom: 14px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .skill-chip {
+      font-family: 'Space Mono', monospace;
+      font-size: .62rem;
+      color: var(--surface-light);
+      border: 1px solid var(--border-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: .06em;
+      background: rgba(255, 255, 255, .03);
+      transition: all .2s;
+      cursor: none;
+    }
+
+    .skill-chip:hover {
+      border-color: var(--cornflower);
+      color: var(--cornflower);
+      background: rgba(31, 49, 214, .12);
+    }
+
+    /* ── STATUS BADGES ────────────────────────────────────── */
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .badge {
+      font-family: 'Space Mono', monospace;
+      font-size: .6rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: .06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .badge-success {
+      background: rgba(0, 168, 107, .12);
+      color: #00A86B;
+      border: 1px solid rgba(0, 168, 107, .3);
+    }
+
+    .badge-success .badge-dot {
+      background: #00A86B;
+    }
+
+    .badge-warning {
+      background: rgba(253, 252, 50, .1);
+      color: #FDFC32;
+      border: 1px solid rgba(253, 252, 50, .28);
+    }
+
+    .badge-warning .badge-dot {
+      background: #FDFC32;
+    }
+
+    .badge-error {
+      background: rgba(222, 65, 65, .1);
+      color: #DE4141;
+      border: 1px solid rgba(222, 65, 65, .28);
+    }
+
+    .badge-error .badge-dot {
+      background: #DE4141;
+    }
+
+    .badge-info {
+      background: rgba(171, 210, 250, .1);
+      color: #ABD2FA;
+      border: 1px solid rgba(171, 210, 250, .28);
+    }
+
+    .badge-info .badge-dot {
+      background: #ABD2FA;
+    }
+
+    /* ── CONTACT ──────────────────────────────────────────── */
+    .contact-section {
+      padding: 96px 52px;
+      border-top: 1px solid var(--border-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .contact-title {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.04em;
+      line-height: .95;
+      margin-bottom: 20px;
+    }
+
+    .contact-title span {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(117, 159, 255, .4);
+    }
+
+    .contact-sub {
+      font-size: .88rem;
+      color: var(--text-sec);
+      line-height: 1.75;
+      max-width: 360px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .58rem;
+      color: var(--text-sec);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .form-input,
+    .form-textarea {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      color: #fff;
+      padding: 13px 16px;
+      font-family: 'Syne', sans-serif;
+      font-size: .88rem;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      resize: none;
+      cursor: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-sec);
+      opacity: .6;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--bright-indigo);
+      box-shadow: 0 0 0 3px rgba(31, 49, 214, .18);
+    }
+
+    .form-textarea {
+      min-height: 116px;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    footer {
+      padding: 36px 52px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-family: 'Space Mono', monospace;
+      font-size: .58rem;
+      color: var(--text-sec);
+      letter-spacing: .08em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 26px;
+    }
+
+    .footer-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: .58rem;
+      color: var(--text-sec);
+      text-decoration: none;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cornflower);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-dark), transparent);
+      margin: 0 52px;
+    }
+
+    /* ── ANIMATIONS ───────────────────────────────────────── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.8);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #03040F;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--bright-indigo);
+      border-radius: 99px;
+    }
+
+    /* ── PONG SECTION ─────────────────────────────────────── */
+    .pong-section {
+      padding: 96px 52px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .pong-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .68rem;
+      color: var(--neon-chartreuse);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      background: rgba(232, 250, 48, .08);
+      border: 1px solid rgba(232, 250, 48, .22);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .pong-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.03em;
+    }
+
+    .pong-title span {
+      color: var(--neon-chartreuse);
+    }
+
+    .pong-sub {
+      font-size: .88rem;
+      color: var(--text-sec);
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .btn-play {
+      font-family: 'Space Mono', monospace;
+      font-size: .78rem;
+      background: var(--neon-chartreuse);
+      color: #03040F;
+      border: none;
+      padding: 14px 34px;
+      border-radius: var(--radius-sm);
+      cursor: none;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: all .25s;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-play:hover {
+      background: #fff;
+      box-shadow: 0 8px 32px rgba(232, 250, 48, .4);
+      transform: translateY(-2px);
+    }
+
+    /* ── PONG OVERLAY ─────────────────────────────────────── */
+    #pongOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(3, 4, 15, .96);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    #pongOverlay.active {
+      display: flex;
+    }
+
+    .pong-hud {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .pong-score {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.02em;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .pong-score.player {
+      color: var(--neon-chartreuse);
+    }
+
+    .pong-score.ai {
+      color: var(--cornflower);
+    }
+
+    .pong-vs {
+      font-size: .65rem;
+      color: var(--text-sec);
+      letter-spacing: .15em;
+    }
+
+    #pongCanvas {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 0 60px rgba(31, 49, 214, .25), 0 0 120px rgba(232, 250, 48, .06);
+      display: block;
+    }
+
+    .pong-controls {
+      font-family: 'Space Mono', monospace;
+      font-size: .62rem;
+      color: var(--text-sec);
+      letter-spacing: .1em;
+      display: flex;
+      gap: 28px;
+    }
+
+    .pong-controls kbd {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: var(--surface-light);
+      font-size: .6rem;
+    }
+
+    .btn-close-pong {
+      font-family: 'Space Mono', monospace;
+      font-size: .65rem;
+      background: transparent;
+      color: var(--text-sec);
+      border: 1px solid var(--border-dark);
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      cursor: none;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: all .2s;
+    }
+
+    .btn-close-pong:hover {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .pong-msg {
+      position: absolute;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--neon-chartreuse);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px var(--neon-chartreuse);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .pong-msg.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 18px 20px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        padding: 100px 20px 90px;
+      }
+
+      .hero-stats {
+        position: static;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .location-bar {
+        left: 20px;
+        bottom: 20px;
+      }
+
+      .section {
+        padding: 56px 20px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        display: none;
+      }
+
+      .contact-section {
+        grid-template-columns: 1fr;
+        padding: 56px 20px;
+        gap: 36px;
+      }
+
+      footer {
+        padding: 22px 20px;
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .bg-letters {
+        font-size: 52vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="trailCanvas"></canvas>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">seu<span>.</span>dev</div>
+    <ul>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="nav-cta">Contratar</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="bg-letters">DEV</div>
+    <div class="hero-content">
+      <div class="hero-label"><span class="dot-live"></span>Disponível para projetos</div>
+      <p class="hero-greeting">Olá, eu sou o</p>
+      <h1 class="hero-name">Seu <span class="highlight">Nome</span><br>Aqui</h1>
+      <div class="hero-tags">
+        <span class="tag">Full Stack</span>
+        <span class="tag">.NET / C#</span>
+        <span class="tag">React</span>
+        <span class="tag">Vue</span>
+        <span class="tag">Clean Architecture</span>
+      </div>
+      <p class="hero-desc">Desenvolvedor Full Stack com mais de X anos transformando ideias em produtos reais. Da
+        arquitetura ao deploy — código limpo, performático e que escala de verdade.</p>
+      <div class="hero-actions">
+        <a href="#projetos" class="btn-primary">Ver Projetos</a>
+        <a href="#" class="btn-ghost">Ver CV</a>
+      </div>
+      <div class="badges" style="margin-top:32px; opacity:0; animation: fadeUp .6s .8s forwards;">
+        <span class="badge badge-success"><span class="badge-dot"></span>Deploy: Online</span>
+        <span class="badge badge-info"><span class="badge-dot"></span>Open to work</span>
+        <span class="badge badge-warning"><span class="badge-dot"></span>Side projects ativos</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-label">Experiência</div>
+        <div class="stat-value"><span>+</span>X</div>
+        <div class="stat-sub">Anos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Projetos</div>
+        <div class="stat-value"><span>+</span>XX</div>
+        <div class="stat-sub">Entregues</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Clientes</div>
+        <div class="stat-value"><span>+</span>XX</div>
+        <div class="stat-sub">Satisfeitos</div>
+      </div>
+    </div>
+    <div class="location-bar">
+      <div class="location-item">
+        <div class="dot"></div>Brasil, BR
+      </div>
+      <span class="sep">·</span>
+      <div class="location-item">🌐 Projetos remotos globais</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJETOS -->
+  <section class="section" id="projetos">
+    <div class="section-header">
+      <h2 class="section-title">Projetos <em>Recentes</em></h2>
+      <span class="section-count">03 trabalhos</span>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-num">01 —</div>
+        <div class="project-name">MSC Procurement API</div>
+        <p class="project-desc">Middleware de integração entre sistemas Nimbi e RM. Clean Architecture, SQS/SNS,
+          sincronização assíncrona de pedidos em tempo real.</p>
+        <div class="project-techs"><span class="tech">.NET 8</span><span class="tech">C#</span><span class="tech">AWS
+            SQS</span><span class="tech">PostgreSQL</span><span class="tech">Clean Arch</span></div>
+        <a href="#" class="project-link"><span class="project-arrow"></span>Ver Projeto</a>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02 —</div>
+        <div class="project-name">Church App</div>
+        <p class="project-desc">Aplicação para gestão de igrejas. Sistema de membros, eventos e comunicados. Solo
+          project com Next.js e Supabase.</p>
+        <div class="project-techs"><span class="tech">Next.js 14</span><span class="tech">TypeScript</span><span
+            class="tech">Tailwind</span><span class="tech">Prisma</span><span class="tech">Supabase</span></div>
+        <a href="#" class="project-link"><span class="project-arrow"></span>Ver Projeto</a>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03 —</div>
+        <div class="project-name">Dashboard Logístico</div>
+        <p class="project-desc">Painel de controle para operações marítimas. Visualizações em tempo real, alertas
+          automáticos e relatórios exportáveis.</p>
+        <div class="project-techs"><span class="tech">Angular</span><span class="tech">Vue 3</span><span
+            class="tech">Azure DevOps</span><span class="tech">SQL Server</span></div>
+        <a href="#" class="project-link"><span class="project-arrow"></span>Ver Projeto</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SOBRE -->
+  <section class="section" id="sobre">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-box">
+          <div class="about-box-inner">FS</div>
+          <div class="about-accent"></div>
+          <div class="about-accent2"></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h2>Desenvolvedor<br><span style="color:var(--cornflower)">Full Stack</span><br>de verdade.</h2>
+        <p>Trabalho com sistemas enterprise no domínio logístico/marítimo, construindo APIs robustas com Clean
+          Architecture e integrações complexas entre sistemas.</p>
+        <p>Do backend .NET ao frontend React/Vue/Angular — com foco em código limpo, padrões sólidos e entrega real de
+          valor.</p>
+        <div class="skills-list">
+          <span class="skill-chip">.NET / C#</span><span class="skill-chip">React</span><span class="skill-chip">Vue
+            3</span>
+          <span class="skill-chip">Angular</span><span class="skill-chip">Next.js</span><span class="skill-chip">Aurora
+            PostgreSQL</span>
+          <span class="skill-chip">AWS</span><span class="skill-chip">Azure DevOps</span><span class="skill-chip">Clean
+            Architecture</span><span class="skill-chip">SQS / SNS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTATO -->
+  <section class="contact-section" id="contato">
+    <div>
+      <h2 class="contact-title">Vamos<br><span>trabalhar</span><br>juntos.</h2>
+      <p class="contact-sub">Aberto a projetos freelance, oportunidades remotas e consultorias técnicas. Entre em
+        contato e vamos conversar.</p>
+    </div>
+    <div class="contact-form">
+      <div class="form-group"><label class="form-label">Nome</label><input class="form-input" type="text"
+          placeholder="Seu nome completo"></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email"
+          placeholder="seu@email.com"></div>
+      <div class="form-group"><label class="form-label">Mensagem</label><textarea class="form-textarea"
+          placeholder="Conte sobre seu projeto..."></textarea></div>
+      <button class="btn-primary" style="align-self:flex-start">Enviar Mensagem</button>
+    </div>
+  </section>
+
+  <!-- PONG SECTION -->
+  <div class="divider"></div>
+  <section class="pong-section">
+    <span class="pong-label">🎾 Mini Game</span>
+    <h2 class="pong-title">Precisa de uma <span>pausa?</span></h2>
+    <p class="pong-sub">Aqui a bolinha do cursor vira a bola do tênis. Você controla com o mouse — a IA não vai
+      facilitar.</p>
+    <button class="btn-play" id="btnPlay">🎾 Let's Play</button>
+  </section>
+
+  <!-- PONG OVERLAY -->
+  <div id="pongOverlay">
+    <div class="pong-hud">
+      <div class="pong-score player" id="scorePlayer">0</div>
+      <div class="pong-vs">VOCÊ &nbsp;×&nbsp; CPU</div>
+      <div class="pong-score ai" id="scoreAI">0</div>
+    </div>
+    <div style="position:relative;">
+      <canvas id="pongCanvas"></canvas>
+      <div class="pong-msg" id="pongMsg"></div>
+    </div>
+    <div class="pong-controls">
+      <span>🖱️ Mouse → mover raquete</span>
+      <span><kbd>ESC</kbd> fechar</span>
+    </div>
+    <button class="btn-close-pong" id="btnClosePong">✕ Fechar</button>
+  </div>
+
+  <footer>
+    <div class="footer-copy">© 2025 — Feito com código limpo</div>
+    <div class="footer-links"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a></div>
+  </footer>
+
+  <script>
+    // ── TRAIL (com fade correto ao parar) ──────────────────────
+    const canvas = document.getElementById('trailCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Cada ponto tem posição + timestamp
+    const trail = [];
+    const TRAIL_DURATION = 600; // ms até sumir completamente
+
+    document.addEventListener('mousemove', e => {
+      trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+    });
+
+    function drawTrail() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const now = performance.now();
+
+      // Remove pontos mais velhos que TRAIL_DURATION
+      while (trail.length > 0 && now - trail[0].t > TRAIL_DURATION) trail.shift();
+
+      if (trail.length < 2) { requestAnimationFrame(drawTrail); return; }
+
+      for (let i = 1; i < trail.length; i++) {
+        const agePrev = now - trail[i - 1].t;
+        const ageCurr = now - trail[i].t;
+
+        // alpha baseado na idade: 0 = velho, 1 = recente
+        const alphaPrev = Math.max(0, 1 - agePrev / TRAIL_DURATION);
+        const alphaCurr = Math.max(0, 1 - ageCurr / TRAIL_DURATION);
+        const alpha = (alphaPrev + alphaCurr) / 2;
+
+        if (alpha <= 0) continue;
+
+        const w = alpha * 5;
+
+        // Outer glow
+        ctx.beginPath();
+        ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+        ctx.lineTo(trail[i].x, trail[i].y);
+        ctx.strokeStyle = `rgba(117, 159, 255, ${alpha * 0.18})`;
+        ctx.lineWidth = w * 4.5;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        // Core — #1F31D6
+        ctx.beginPath();
+        ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+        ctx.lineTo(trail[i].x, trail[i].y);
+        ctx.strokeStyle = `rgba(31, 49, 214, ${alpha * 0.8})`;
+        ctx.lineWidth = w;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        // White-hot center
+        ctx.beginPath();
+        ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+        ctx.lineTo(trail[i].x, trail[i].y);
+        ctx.strokeStyle = `rgba(190, 215, 255, ${alpha * 0.6})`;
+        ctx.lineWidth = w * 0.2;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+
+      // Sparkles na parte mais recente
+      const recentStart = Math.max(0, trail.length - 20);
+      for (let i = recentStart; i < trail.length; i += 4) {
+        const age = now - trail[i].t;
+        const a = Math.max(0, 1 - age / TRAIL_DURATION);
+        if (a <= 0) continue;
+        const ox = (Math.random() - .5) * 9;
+        const oy = (Math.random() - .5) * 9;
+        const r = Math.random() * 1.6 + .3;
+        ctx.beginPath();
+        ctx.arc(trail[i].x + ox, trail[i].y + oy, r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(117, 159, 255, ${a * 0.65})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawTrail);
+    }
+    drawTrail();
+
+    // ── CURSOR ──────────────────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    });
+
+    (function animateRing() {
+      rx += (mx - rx) * .12; ry += (my - ry) * .12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+
+    document.querySelectorAll('a, button, .project-card, .skill-chip, .tag').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '18px'; cursor.style.height = '18px';
+        cursor.style.background = 'var(--neon-chartreuse)';
+        cursor.style.boxShadow = '0 0 12px var(--neon-chartreuse)';
+        ring.style.width = '50px'; ring.style.height = '50px'; ring.style.opacity = '.75';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px'; cursor.style.height = '10px';
+        cursor.style.background = 'var(--cornflower)';
+        cursor.style.boxShadow = '0 0 10px var(--cornflower), 0 0 22px var(--full-spectrum)';
+        ring.style.width = '34px'; ring.style.height = '34px'; ring.style.opacity = '.45';
+      });
+    });
+
+    // ── SCROLL REVEAL ────────────────────────────────────────────
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeUp .7s forwards';
+          entry.target.style.opacity = '0';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .1 });
+    document.querySelectorAll('.project-card, .about-text, .about-visual').forEach(el => observer.observe(el));
+
+    // ── BLOB PARALLAX ────────────────────────────────────────────
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - .5) * 28;
+      const y = (e.clientY / window.innerHeight - .5) * 28;
+      document.querySelector('.blob-1').style.transform = `translate(${x}px,${y}px)`;
+      document.querySelector('.blob-2').style.transform = `translate(${-x * .5}px,${-y * .5}px)`;
+    });
+
+    // ── PONG GAME ────────────────────────────────────────────────
+    (function () {
+      const overlay = document.getElementById('pongOverlay');
+      const btnPlay = document.getElementById('btnPlay');
+      const btnClose = document.getElementById('btnClosePong');
+      const pongCanvas = document.getElementById('pongCanvas');
+      const gc = pongCanvas.getContext('2d');
+      const scorePlayerEl = document.getElementById('scorePlayer');
+      const scoreAIEl = document.getElementById('scoreAI');
+      const msgEl = document.getElementById('pongMsg');
+
+      // Canvas size
+      const W = Math.min(window.innerWidth * 0.82, 820);
+      const H = W * 0.56;
+      pongCanvas.width = W;
+      pongCanvas.height = H;
+
+      // Colors
+      const C_BG = '#03040F';
+      const C_COURT = '#091540';
+      const C_LINE = 'rgba(45,63,107,0.6)';
+      const C_BALL = '#E8FA30';
+      const C_PLAYER = '#E8FA30';
+      const C_AI = '#759FFF';
+      const C_SHADOW = 'rgba(232,250,48,0.35)';
+      const C_AI_GLOW = 'rgba(117,159,255,0.35)';
+
+      // Paddle dims
+      const PW = W * 0.018;   // paddle width
+      const PH = H * 0.18;    // paddle height
+      const PR = PW / 2;      // paddle corner radius
+      const BR = W * 0.018;   // ball radius
+
+      // Ball spin visual
+      let ballSpin = 0;
+
+      // State
+      let playerY, aiY, ballX, ballY, ballVX, ballVY;
+      let scorePlayer = 0, scoreAI = 0;
+      let mouseY = H / 2;
+      let running = false;
+      let raf = null;
+      let paused = false;     // pause between points
+
+      // AI difficulty: speed as fraction of ball speed
+      const AI_REACT = 0.072;
+
+      function initBall(dir = 1) {
+        const angle = (Math.random() * 40 - 20) * Math.PI / 180;
+        const speed = W * 0.009;
+        ballX = W / 2;
+        ballY = H / 2;
+        ballVX = speed * dir * Math.cos(angle);
+        ballVY = speed * Math.sin(angle);
+      }
+
+      function init() {
+        playerY = H / 2 - PH / 2;
+        aiY = H / 2 - PH / 2;
+        scorePlayer = 0; scoreAI = 0;
+        scorePlayerEl.textContent = '0';
+        scoreAIEl.textContent = '0';
+        initBall(Math.random() < 0.5 ? 1 : -1);
+      }
+
+      // Mouse track relative to canvas
+      pongCanvas.addEventListener('mousemove', e => {
+        const rect = pongCanvas.getBoundingClientRect();
+        mouseY = e.clientY - rect.top;
+      });
+      // Also track globally when overlay is open
+      overlay.addEventListener('mousemove', e => {
+        const rect = pongCanvas.getBoundingClientRect();
+        mouseY = e.clientY - rect.top;
+      });
+
+      function showMsg(txt, duration = 1200) {
+        msgEl.textContent = txt;
+        msgEl.classList.add('show');
+        setTimeout(() => msgEl.classList.remove('show'), duration);
+      }
+
+      function drawRoundRect(x, y, w, h, r, color, glow) {
+        gc.save();
+        if (glow) {
+          gc.shadowColor = glow;
+          gc.shadowBlur = 18;
+        }
+        gc.beginPath();
+        gc.roundRect(x, y, w, h, r);
+        gc.fillStyle = color;
+        gc.fill();
+        gc.restore();
+      }
+
+      function drawBall() {
+        ballSpin += ballVX * 0.08;
+        gc.save();
+        gc.translate(ballX, ballY);
+        gc.rotate(ballSpin);
+
+        // Glow
+        gc.shadowColor = C_BALL;
+        gc.shadowBlur = 22;
+
+        // Ball circle
+        gc.beginPath();
+        gc.arc(0, 0, BR, 0, Math.PI * 2);
+        gc.fillStyle = C_BALL;
+        gc.fill();
+
+        // Tennis ball seam lines
+        gc.shadowBlur = 0;
+        gc.strokeStyle = 'rgba(3,4,15,0.55)';
+        gc.lineWidth = BR * 0.18;
+        // left curve
+        gc.beginPath();
+        gc.arc(-BR * 0.1, 0, BR * 0.65, -Math.PI * 0.45, Math.PI * 0.45);
+        gc.stroke();
+        // right curve
+        gc.beginPath();
+        gc.arc(BR * 0.1, 0, BR * 0.65, Math.PI * 0.55, Math.PI * 1.45);
+        gc.stroke();
+
+        gc.restore();
+      }
+
+      function drawCourt() {
+        // Background
+        gc.fillStyle = C_BG;
+        gc.fillRect(0, 0, W, H);
+
+        // Court surface
+        gc.fillStyle = C_COURT;
+        gc.beginPath();
+        gc.roundRect(W * 0.04, H * 0.06, W * 0.92, H * 0.88, 12);
+        gc.fill();
+
+        // Center line
+        gc.setLineDash([H * 0.03, H * 0.025]);
+        gc.strokeStyle = C_LINE;
+        gc.lineWidth = 1.5;
+        gc.beginPath();
+        gc.moveTo(W / 2, H * 0.06);
+        gc.lineTo(W / 2, H * 0.94);
+        gc.stroke();
+        gc.setLineDash([]);
+
+        // Service boxes
+        gc.strokeStyle = C_LINE;
+        gc.lineWidth = 1;
+        // horizontal service line
+        gc.beginPath();
+        gc.moveTo(W * 0.04, H * 0.5);
+        gc.lineTo(W * 0.96, H * 0.5);
+        gc.stroke();
+      }
+
+      function update() {
+        if (paused) return;
+
+        // Move player paddle to mouse
+        playerY = mouseY - PH / 2;
+        playerY = Math.max(H * 0.06, Math.min(H * 0.94 - PH, playerY));
+
+        // AI paddle
+        const aiCenter = aiY + PH / 2;
+        const diff = ballY - aiCenter;
+        aiY += diff * AI_REACT;
+        aiY = Math.max(H * 0.06, Math.min(H * 0.94 - PH, aiY));
+
+        // Move ball
+        ballX += ballVX;
+        ballY += ballVY;
+
+        // Top / bottom wall bounce
+        if (ballY - BR < H * 0.06) { ballY = H * 0.06 + BR; ballVY *= -1; }
+        if (ballY + BR > H * 0.94) { ballY = H * 0.94 - BR; ballVY *= -1; }
+
+        // Left paddle (player) — x = W*0.04 + PW + margin
+        const pX = W * 0.055;
+        if (
+          ballVX < 0 &&
+          ballX - BR < pX + PW &&
+          ballX + BR > pX &&
+          ballY + BR > playerY &&
+          ballY - BR < playerY + PH
+        ) {
+          ballX = pX + PW + BR;
+          const hitPos = (ballY - (playerY + PH / 2)) / (PH / 2); // -1 to 1
+          const angle = hitPos * 55 * Math.PI / 180;
+          const speed = Math.hypot(ballVX, ballVY) * 1.04;
+          ballVX = Math.abs(speed * Math.cos(angle));
+          ballVY = speed * Math.sin(angle);
+        }
+
+        // Right paddle (AI)
+        const aX = W * 0.945 - PW;
+        if (
+          ballVX > 0 &&
+          ballX + BR > aX &&
+          ballX - BR < aX + PW &&
+          ballY + BR > aiY &&
+          ballY - BR < aiY + PH
+        ) {
+          ballX = aX - BR;
+          const hitPos = (ballY - (aiY + PH / 2)) / (PH / 2);
+          const angle = hitPos * 55 * Math.PI / 180;
+          const speed = Math.hypot(ballVX, ballVY) * 1.02;
+          ballVX = -(Math.abs(speed * Math.cos(angle)));
+          ballVY = speed * Math.sin(angle);
+        }
+
+        // Score
+        if (ballX + BR < 0) {
+          scoreAI++;
+          scoreAIEl.textContent = scoreAI;
+          showMsg('Ponto da CPU 😤');
+          pauseAndReset(-1);
+        }
+        if (ballX - BR > W) {
+          scorePlayer++;
+          scorePlayerEl.textContent = scorePlayer;
+          showMsg('Seu ponto! 🎾');
+          pauseAndReset(1);
+        }
+      }
+
+      function pauseAndReset(dir) {
+        paused = true;
+        setTimeout(() => {
+          initBall(dir);
+          paused = false;
+        }, 1400);
+      }
+
+      function draw() {
+        drawCourt();
+
+        // Player paddle
+        drawRoundRect(W * 0.055, playerY, PW, PH, PR, C_PLAYER, C_SHADOW);
+
+        // AI paddle
+        drawRoundRect(W * 0.945 - PW, aiY, PW, PH, PR, C_AI, C_AI_GLOW);
+
+        drawBall();
+      }
+
+      function loop() {
+        update();
+        draw();
+        raf = requestAnimationFrame(loop);
+      }
+
+      function openGame() {
+        overlay.classList.add('active');
+        // Hide main cursor trail while playing
+        document.getElementById('trailCanvas').style.display = 'none';
+        // Ball cursor → yellow while in game
+        cursor.style.width = '22px';
+        cursor.style.height = '22px';
+        cursor.style.background = '#E8FA30';
+        cursor.style.boxShadow = '0 0 14px #E8FA30, 0 0 28px rgba(232,250,48,0.5)';
+        cursor.style.borderRadius = '50%';
+        ring.style.opacity = '0';
+        init();
+        running = true;
+        raf = requestAnimationFrame(loop);
+      }
+
+      function closeGame() {
+        overlay.classList.remove('active');
+        document.getElementById('trailCanvas').style.display = 'block';
+        cursor.style.width = '10px';
+        cursor.style.height = '10px';
+        cursor.style.background = 'var(--cornflower)';
+        cursor.style.boxShadow = '0 0 10px var(--cornflower), 0 0 22px var(--full-spectrum)';
+        ring.style.opacity = '.45';
+        running = false;
+        cancelAnimationFrame(raf);
+      }
+
+      btnPlay.addEventListener('click', openGame);
+      btnClose.addEventListener('click', closeGame);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && overlay.classList.contains('active')) closeGame();
+      });
+    })();
+  </script>
+</body>
+
+</html>
